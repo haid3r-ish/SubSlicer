@@ -1,0 +1,29 @@
+{
+    "manifest_version": 3,
+    "name": "YouTube Subtitle Context Engine",
+    "version": "1.0.0",
+    "description": "Copy transcript slices and chapters for LLM context.",
+    "permissions": [
+        "activeTab",
+        "clipboardWrite",
+        "tabs"
+    ],
+    "host_permissions": [
+        "http://localhost:3000/*"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.youtube.com/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "YSCE"
+    }
+}

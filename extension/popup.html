@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>YSCE</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>YouTube Context Engine</h1>
+        </header>
+        <div id="status" class="status">Loading...</div>
+        <div id="chapterList" class="chapter-list"></div>
+        <div class="footer">
+            <button id="copyBtn" class="copy-btn">Copy All</button>
+        </div>
+        <div class="guide">
+            <details>
+                <summary>How to use</summary>
+                <ul>
+                    <li>Use <b>Set Start / End</b> on YouTube player for manual slicing.</li>
+                    <li>Open this popup to browse chapters (if available).</li>
+                    <li>Select chapters and click <b>Copy Selected</b> to copy only those.</li>
+                    <li><b>Copy All</b> copies the entire transcript.</li>
+                </ul>
+            </details>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,145 @@
+:root {
+    --bg: #1a1a24;
+    --surface: #242433;
+    --text: #e0e0f0;
+    --text2: #a0a0c0;
+    --accent: #a78bfa;
+    --accent2: #818cf8;
+    --green: #4ade80;
+    --red: #f87171;
+    --radius: 10px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 380px;
+    min-height: 450px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+header h1 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.status {
+    font-size: 0.85rem;
+    color: var(--text2);
+    min-height: 1.2em;
+    text-align: center;
+}
+
+.chapter-list {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 280px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 8px;
+}
+
+.chapter-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+    background: transparent;
+    font-size: 0.9rem;
+}
+
+.chapter-item:hover {
+    background: #2e2e48;
+}
+
+.chapter-item input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.chapter-item .title {
+    flex: 1;
+}
+
+.chapter-item .time {
+    color: var(--accent2);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.footer {
+    margin-top: auto;
+}
+
+.copy-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.copy-btn:hover:not(:disabled) {
+    background: var(--accent2);
+}
+
+.copy-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.guide {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--text2);
+}
+
+.guide summary {
+    cursor: pointer;
+    color: var(--accent);
+}
+
+.guide ul {
+    padding-left: 16px;
+    margin-top: 4px;
+}
+
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}

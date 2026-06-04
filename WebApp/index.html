@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Subtitle Context Engine</title>
+  <style>
+    :root {
+      --bg: #0f0f14;
+      --surface: #1a1a24;
+      --surface2: #242433;
+      --text: #e0e0f0;
+      --text2: #a0a0c0;
+      --accent: #a78bfa;
+      --accent2: #818cf8;
+      --green: #4ade80;
+      --red: #f87171;
+      --radius: 12px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .url-section {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text2);
+      margin-bottom: 0.4rem;
+    }
+
+    input[type="text"],
+    input[type="url"] {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: var(--surface2);
+      border: 1px solid #383850;
+      border-radius: var(--radius);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 650px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .time-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .time-input-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: var(--text2);
+      margin-top: 0.25rem;
+    }
+
+    .chapters-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chapters-list {
+      list-style: none;
+      margin-top: 0.75rem;
+      max-height: 180px;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+
+    .chapters-list li {
+      padding: 0.5rem 0.75rem;
+      margin-bottom: 0.3rem;
+      border-radius: 8px;
+      background: var(--surface2);
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chapters-list li:hover {
+      background: #2e2e48;
+    }
+
+    .chapter-time {
+      font-weight: 600;
+      color: var(--accent2);
+      margin-left: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .no-chapters {
+      color: var(--text2);
+      font-style: italic;
+      padding: 0.5rem;
+    }
+
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+      width: 100%;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--accent2);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .copy-btn {
+      background: var(--green);
+      color: #0f0f14;
+    }
+
+    .copy-btn:hover:not(:disabled) {
+      background: #22c55e;
+    }
+
+    #status {
+      margin-top: 0.75rem;
+      min-height: 1.4rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      width: 100%;
+      height: 200px;
+      /* Fixed height */
+      padding: 1rem;
+      background: var(--surface2);
+      border: 1px solid #383850;
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: 'Fira Code', 'Cascadia Code', monospace;
+      font-size: 0.9rem;
+      resize: none;
+      overflow-y: auto;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    /* Scrollbar styling */
+    .chapters-list::-webkit-scrollbar,
+    textarea::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .chapters-list::-webkit-scrollbar-thumb,
+    textarea::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>YouTube Subtitle Context Engine</h1>
+
+    <!-- URL Card -->
+    <div class="card url-section">
+      <label for="urlInput">YouTube Video URL</label>
+      <input type="url" id="urlInput" placeholder="https://www.youtube.com/watch?v=..." required autofocus>
+    </div>
+
+    <!-- Time & Chapters Grid -->
+    <div class="main-grid">
+      <!-- Left: Manual time inputs -->
+      <div class="card time-inputs">
+        <div class="time-input-group">
+          <label for="startInput">Start Time</label>
+          <input type="text" id="startInput" placeholder="0 0 0 or 5 30">
+          <div class="hint">H M S, M S, or seconds</div>
+        </div>
+        <div class="time-input-group">
+          <label for="endInput">End Time <small style="font-weight:400;color:var(--text2)">(optional)</small></label>
+          <input type="text" id="endInput" placeholder="1 20 0 or leave empty">
+          <div class="hint">Leave empty for video end</div>
+        </div>
+        <button type="button" id="fetchBtn">Get Context</button>
+        <div id="status"></div>
+      </div>
+
+      <!-- Right: Auto‑loaded chapters -->
+      <div class="card chapters-card">
+        <label>📖 Chapters</label>
+        <div id="chaptersContainer" style="flex:1; min-height:0;">
+          <div class="no-chapters">Enter a YouTube URL to see chapters</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Output Card -->
+    <div class="card" style="margin-top:1.5rem;">
+      <label for="resultArea">Extracted Context</label>
+      <textarea id="resultArea" readonly placeholder="Transcript context will appear here..."></textarea>
+      <div class="action-buttons">
+        <button id="copyBtn" class="copy-btn" disabled>Copy to Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Helpers ----------
+    function parseTimeInput(str) {
+      str = str.trim();
+      if (!str) return 0;
+      const parts = str.split(/\s+/);
+      const nums = parts.filter(p => p !== '').map(Number);
+      if (nums.some(isNaN)) return null;
+      let total = 0;
+      switch (nums.length) {
+        case 1: total = nums[0]; break;
+        case 2: total = nums[0] * 60 + nums[1]; break;
+        case 3: total = nums[0] * 3600 + nums[1] * 60 + nums[2]; break;
+        default: return null;
+      }
+      return total;
+    }
+
+    function formatTime(sec) {
+      const mins = Math.floor(sec / 60);
+      const secs = Math.floor(sec % 60);
+      return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    // ---------- DOM ----------
+    const urlInput = document.getElementById('urlInput');
+    const startInput = document.getElementById('startInput');
+    const endInput = document.getElementById('endInput');
+    const fetchBtn = document.getElementById('fetchBtn');
+    const resultArea = document.getElementById('resultArea');
+    const copyBtn = document.getElementById('copyBtn');
+    const statusDiv = document.getElementById('status');
+    const chaptersContainer = document.getElementById('chaptersContainer');
+
+    let currentChapters = [];
+
+    // ---------- Load chapters when URL changes ----------
+    let chapterFetchTimeout;
+    urlInput.addEventListener('input', () => {
+      clearTimeout(chapterFetchTimeout);
+      const url = urlInput.value.trim();
+      if (!url) {
+        chaptersContainer.innerHTML = '<div class="no-chapters">Enter a YouTube URL to see chapters</div>';
+        currentChapters = [];
+        return;
+      }
+      chapterFetchTimeout = setTimeout(() => fetchChapters(url), 600);
+    });
+
+    // Initial load if URL is pasted (e.g., from history)
+    if (urlInput.value) fetchChapters(urlInput.value);
+
+    async function fetchChapters(url) {
+      chaptersContainer.innerHTML = '<div class="no-chapters">Loading chapters…</div>';
+      try {
+        const res = await fetch(`http://localhost:3000/api/v1/chapters?url=${encodeURIComponent(url)}`);
+        const data = await res.json();
+        if (data.success && data.chapters.length > 0) {
+          currentChapters = data.chapters;
+          renderChapters(currentChapters);
+        } else {
+          currentChapters = [];
+          chaptersContainer.innerHTML = '<div class="no-chapters">No chapters found</div>';
+        }
+      } catch {
+        currentChapters = [];
+        chaptersContainer.innerHTML = '<div class="no-chapters">Could not load chapters</div>';
+      }
+    }
+
+    function renderChapters(chapters) {
+      const ul = document.createElement('ul');
+      ul.className = 'chapters-list';
+      chapters.forEach((ch, idx) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${escapeHtml(ch.title)}</span><span class="chapter-time">${formatTime(ch.start)}</span>`;
+        li.addEventListener('click', () => selectChapter(idx));
+        ul.appendChild(li);
+      });
+      chaptersContainer.innerHTML = '';
+      chaptersContainer.appendChild(ul);
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Select a chapter: set start time, and if not the last, set end time to next chapter's start
+    function selectChapter(idx) {
+      const ch = currentChapters[idx];
+      startInput.value = formatTime(ch.start);  // display as M:SS
+      if (idx < currentChapters.length - 1) {
+        endInput.value = formatTime(currentChapters[idx + 1].start);
+      } else {
+        endInput.value = ''; // last chapter: leave empty
+      }
+    }
+
+    // ---------- Copy button ----------
+    copyBtn.addEventListener('click', async () => {
+      if (!resultArea.value) return;
+      try {
+        await navigator.clipboard.writeText(resultArea.value);
+        copyBtn.textContent = 'Copied!';
+        copyBtn.disabled = true;
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy to Clipboard';
+          copyBtn.disabled = false;
+        }, 2000);
+      } catch {
+        statusDiv.textContent = 'Failed to copy to clipboard.';
+        statusDiv.style.color = 'var(--red)';
+      }
+    });
+
+    resultArea.addEventListener('input', () => {
+      copyBtn.disabled = !resultArea.value.trim();
+    });
+
+    // ---------- Fetch transcript context ----------
+    fetchBtn.addEventListener('click', async () => {
+      resultArea.value = '';
+      copyBtn.disabled = true;
+      statusDiv.textContent = '';
+
+      const url = urlInput.value.trim();
+      if (!url) {
+        statusDiv.textContent = 'Please enter a YouTube URL.';
+        statusDiv.style.color = 'var(--red)';
+        return;
+      }
+
+      const startStr = startInput.value.trim();
+      const startSec = parseTimeInput(startStr);
+      if (startStr !== '' && startSec === null) {
+        statusDiv.textContent = 'Invalid start time format.';
+        statusDiv.style.color = 'var(--red)';
+        return;
+      }
+
+      const endStr = endInput.value.trim();
+      let endSec = null;
+      if (endStr !== '') {
+        endSec = parseTimeInput(endStr);
+        if (endSec === null) {
+          statusDiv.textContent = 'Invalid end time format.';
+          statusDiv.style.color = 'var(--red)';
+          return;
+        }
+      }
+
+      const params = new URLSearchParams();
+      params.append('url', url);
+      if (startStr !== '') params.append('start', Math.round(startSec));
+      if (endSec !== null) params.append('end', Math.round(endSec));
+
+      fetchBtn.disabled = true;
+      statusDiv.textContent = 'Loading…';
+      statusDiv.style.color = 'var(--accent2)';
+
+      try {
+        const res = await fetch(`http://localhost:3000/api/v1/transcript?${params.toString()}`);
+        const data = await res.json();
+        if (data.success) {
+          resultArea.value = data.contextText;
+          resultArea.dispatchEvent(new Event('input'));
+          statusDiv.textContent = 'Context loaded.';
+          statusDiv.style.color = 'var(--green)';
+        } else {
+          throw new Error(data.error || 'Unknown error');
+        }
+      } catch (err) {
+        statusDiv.textContent = `Error: ${err.message}`;
+        statusDiv.style.color = 'var(--red)';
+      } finally {
+        fetchBtn.disabled = false;
+      }
+    });
+
+    // Clear status on manual input
+    [urlInput, startInput, endInput].forEach(inp => inp.addEventListener('input', () => {
+      statusDiv.textContent = '';
+      statusDiv.style.color = 'var(--red)';
+    }));
+  </script>
+</body>
+
+</html>

@@ -15,7 +15,8 @@ It automatically includes one extra subtitle line before and after your selectio
 
 ---
 
-## How to use (one‑time setup)
+## How to use
+<!-- ## How to use (one‑time setup) -->
 
 ### 1. You need **Node.js** installed
 [Download Node.js](https://nodejs.org/) (v16 or newer).
@@ -23,7 +24,17 @@ It automatically includes one extra subtitle line before and after your selectio
 ### 2. Pull the repo
 Pull Repo: `git pull https://github.com/haid3r-ish/SubSlicer.git`
 
-### 3. Run the setup wizard
+### 3. Start the Server(Manually)
+```bash
+cd SubSlicer/backend
+npm install
+npm start
+ ```
+(Leave the terminal open – the server must be running)
+
+<del>
+
+### 4. Run the setup wizard
 - **Windows:** double‑click `setup.bat`  
 - **macOS / Linux:** open a terminal in the project folder and run `./setup.sh`  
   *(make it executable first: `chmod +x setup.sh`)*
@@ -33,10 +44,12 @@ The wizard will:
 - Let you choose between **manual toggle** (desktop shortcut) or **automatic start** (runs whenever you log in)
 - Show you how to load the browser extension
 
-### 4. Add the browser extension
+### 5. Add the browser extension
 1. Open Chrome / Edge and go to `chrome://extensions` (or `edge://extensions`)
 2. Turn on **Developer mode** (top right)
 3. Click **Load unpacked** and select the `extension` folder from this project
+
+</del>
 
 You’re done. The server runs locally on `http://localhost:3000`.
 

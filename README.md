@@ -21,7 +21,7 @@ It automatically includes one extra subtitle line before and after your selectio
 [Download Node.js](https://nodejs.org/) (v16 or newer).
 
 ### 2. Pull the repo
-git pull https://github.com/saif1430/ysce.git
+Pull Repo: `git pull https://github.com/haid3r-ish/SubSlicer.git`
 
 ### 3. Run the setup wizard
 - **Windows:** double‑click `setup.bat`  
